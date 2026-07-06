@@ -1,0 +1,8 @@
+build/
+*.o
+*.out
+*.log
+.vscode/
+
+//Tells Git which files should not be tracked.
+//Compiled files (build/) can always be recreated, so we don't store them in version control.
