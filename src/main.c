@@ -1,8 +1,7 @@
-#include <stdio.h>
 #include "logger.h"
+#include "config.h"
 #include "boot.h"
 #include "state.h"
-#include "config.h"
 
 int main(void)
 {
@@ -10,21 +9,17 @@ int main(void)
 
     logMessage("Paylio Boot Started");
 
-    if(!configInit())
-{
-    return 1;
-}
-
-const Config *cfg = getConfig();
-
-printf("\n");
-printf("User : %s\n", cfg->username);
-printf("UPI  : %s\n", cfg->upi);
-printf("Lang : %s\n\n", cfg->language);
+    if (!configInit())
+    {
+        return 1;
+    }
 
     bootSystem();
 
-    runStateMachine();
+    while (getState() != STATE_SHUTDOWN)
+    {
+        runCurrentState();
+    }
 
     logMessage("System Shutdown");
 

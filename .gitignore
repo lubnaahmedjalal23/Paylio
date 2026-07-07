@@ -1,8 +1,26 @@
+
+Paylio
+Accessibility-First Wearable UPI Payment System
+
+# Build Files
 build/
 *.o
 *.out
-*.log
+*.exe
+
+# VS Code
 .vscode/
 
-//Tells Git which files should not be tracked.
-//Compiled files (build/) can always be recreated, so we don't store them in version control.
+# Linux
+*.swp
+*~
+
+# Logs
+*.log
+
+# Temporary
+tmp/
+
+# Configuration
+config.cfg
+transactions.txt

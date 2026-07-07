@@ -3,14 +3,22 @@
 
 typedef enum
 {
-    STATE_BOOT,
-    STATE_LANGUAGE,
-    STATE_AUTHENTICATION,
+    STATE_SETUP,
+    STATE_AUTH,
     STATE_HOME,
     STATE_PAYMENT,
-    STATE_SUCCESS
+    STATE_SETTINGS,
+    STATE_PROFILE,
+    STATE_HISTORY,
+    STATE_SHUTDOWN,
+    
+
 } SystemState;
 
-void runStateMachine(void);
+void changeState(SystemState state);
+
+SystemState getState(void);
+
+void runCurrentState(void);
 
 #endif
