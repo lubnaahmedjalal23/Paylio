@@ -2,7 +2,7 @@
 
 ### Accessibility-First Wearable UPI Payment System
 
-Paylio is a personal project that I'm building with the goal of making digital payments more accessible for visually impaired users. The idea is to create a wearable payment device that allows a user to authenticate, navigate, and complete UPI transactions independently through voice guidance, haptic feedback, and simple tactile controls.
+Paylio is a project that I'm building with the goal of making digital payments more accessible for visually impaired users. The idea is to create a wearable payment device that allows a user to authenticate, navigate, and complete UPI transactions independently through voice guidance, haptic feedback, and simple tactile controls.
 
 At the moment, this repository contains the Linux simulator for the project. Instead of jumping directly to hardware, I wanted to build and test the complete software architecture first. This simulator models how the device boots, authenticates a user, processes a payment, stores transactions, and manages settings before moving everything to an ESP32-based wearable.
 
