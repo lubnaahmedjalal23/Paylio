@@ -2,10 +2,14 @@
 
 #include "home.h"
 #include "state.h"
+#include "session.h"
 
 void homeMenu(void)
 {
     int choice;
+
+    /* Refresh session whenever user reaches Home */
+    sessionRefresh();
 
     printf("\n========== HOME ==========\n");
 
@@ -17,7 +21,7 @@ void homeMenu(void)
 
     printf("\nChoice : ");
 
-    scanf("%d",&choice);
+    scanf("%d", &choice);
     getchar();
 
     switch(choice)
@@ -35,14 +39,16 @@ void homeMenu(void)
             break;
 
         case 4:
-            printf("\nHistory coming soon...\n");
+            changeState(STATE_HISTORY);
             break;
 
         case 5:
+            sessionEnd();
             changeState(STATE_SHUTDOWN);
             break;
 
         default:
             printf("Invalid Option\n");
+            break;
     }
 }
