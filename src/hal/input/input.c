@@ -1,24 +1,50 @@
 #include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <ctype.h>
+
 #include "input.h"
 
 int inputGetSelection(int min, int max)
 {
-    int choice;
+    char buffer[64];
 
-    while (1)
+    char *endptr;
+
+    long choice;
+
+    while(1)
     {
         printf("\nChoice: ");
 
-        if (scanf("%d", &choice) != 1)
+        if(fgets(buffer,sizeof(buffer),stdin)==NULL)
+            continue;
+
+        buffer[strcspn(buffer,"\n")] = '\0';
+
+        if(strlen(buffer)==0)
         {
-            while (getchar() != '\n');
-            printf("Invalid input. Enter a number.\n");
+            printf("Input cannot be empty.\n");
             continue;
         }
 
-        if (choice >= min && choice <= max)
-            return choice;
+        choice = strtol(buffer,&endptr,10);
 
-        printf("Please enter a number between %d and %d.\n", min, max);
+        /* Entire string must be consumed */
+        if(*endptr!='\0')
+        {
+            printf("Invalid input. Numbers only.\n");
+            continue;
+        }
+
+        if(choice < min || choice > max)
+        {
+            printf("Please enter a number between %d and %d.\n",
+                   min,
+                   max);
+            continue;
+        }
+
+        return (int)choice;
     }
 }

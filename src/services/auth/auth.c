@@ -6,52 +6,89 @@
 #include "state.h"
 #include "voice.h"
 #include "haptic.h"
+#include "session.h"
+#include "fingerprint.h"
+#include "network.h"
+#include "config.h"
 
 void authenticateUser(void)
 {
     char fingerprint[64];
+    char response[512];
 
-    int attempts = 3;
+    voiceSpeak(VOICE_PLACE_FINGER);
 
-    voiceSpeak("Authentication");
-
-    while(attempts>0)
+    while(1)
     {
         printf("\n============================\n");
         printf("AUTHENTICATION\n");
         printf("============================\n");
 
-        printf("Fingerprint : ");
-
-        fgets(fingerprint,sizeof(fingerprint),stdin);
-
-        fingerprint[strcspn(fingerprint,"\n")] = '\0';
-
-        if(verifyFingerprint(fingerprint))
+        if(fingerprintIsLocked())
         {
+            printf("\nAuthentication disabled.\n");
+            printf("Please wait before trying again.\n");
+
+            voiceSpeak(VOICE_DEVICE_LOCKED);
+
+            changeState(STATE_SHUTDOWN);
+
+            return;
+        }
+
+        printf("Place Finger : ");
+
+        fgets(fingerprint, sizeof(fingerprint), stdin);
+
+        fingerprint[strcspn(fingerprint, "\n")] = '\0';
+
+        if(fingerprintVerify(fingerprint))
+        {
+            /* Generate Session */
+            sessionStart();
+
+            printf("\nCreating Secure Session...\n");
+
+            /* Notify Cloud */
+
+            networkConnect();
+
+            if(networkStartSession(
+
+                sessionGetToken(),
+
+                getConfig()->upi,
+
+                getConfig()->deviceToken,
+
+                response
+
+            ))
+            {
+                printf("Cloud Session Created.\n");
+            }
+            else
+            {
+                printf("Unable to create cloud session.\n");
+            }
+
+            networkDisconnect();
+
             printf("\nAuthentication Successful\n");
 
-            voiceSpeak("Authentication Successful");
+            printf("Session : %s\n", sessionGetToken());
 
-            hapticLong();
+            voiceSpeak(VOICE_AUTH_SUCCESS);
+
+            hapticPlay(HAPTIC_AUTH_SUCCESS);
 
             changeState(STATE_HOME);
 
             return;
         }
 
-        attempts--;
+        voiceSpeak(VOICE_AUTH_FAILED);
 
-        hapticError();
-
-        printf("\nIncorrect Fingerprint\n");
-
-        printf("Attempts Left : %d\n",attempts);
+        hapticPlay(HAPTIC_ERROR);
     }
-
-    printf("\nDevice Locked\n");
-
-    voiceSpeak("Device Locked");
-
-    changeState(STATE_SHUTDOWN);
 }

@@ -16,6 +16,8 @@ typedef struct
     char provider[32];
 
     char fingerprint[64];
+    char deviceToken[32];
+    char deviceSecret[65];
 
     char voice[8];
     int voiceEnabled;
@@ -32,6 +34,7 @@ void configSetUsername(const char *username);
 void configSetUPI(const char *upi);
 void configSetProvider(const char *provider);
 void configSetFingerprint(const char *fingerprint);
+void configSetDeviceToken(const char *token);
 void configSetInitialized(int value);
 
 const Config *getConfig(void);

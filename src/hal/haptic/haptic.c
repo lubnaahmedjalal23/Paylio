@@ -2,17 +2,50 @@
 
 #include "haptic.h"
 
-void hapticShort(void)
+void hapticPlay(HapticEvent event)
 {
-    printf("[HAPTIC] •\n");
-}
+    switch(event)
+    {
+        case HAPTIC_SELECT:
 
-void hapticLong(void)
-{
-    printf("[HAPTIC] ━━━━━\n");
-}
+            printf("[HAPTIC] •\n");
 
-void hapticError(void)
-{
-    printf("[HAPTIC] • • •\n");
+            break;
+
+        case HAPTIC_SUCCESS:
+
+            printf("[HAPTIC] ━━━━━\n");
+
+            break;
+
+        case HAPTIC_ERROR:
+
+            printf("[HAPTIC] • • •\n");
+
+            break;
+
+        case HAPTIC_AUTH_SUCCESS:
+
+            printf("[HAPTIC] • ━\n");
+
+            break;
+
+        case HAPTIC_PROCESSING:
+
+            printf("[HAPTIC] ━ • ━\n");
+
+            break;
+
+        case HAPTIC_NFC_DETECTED:
+
+            printf("[HAPTIC] • •\n");
+
+            break;
+
+        case HAPTIC_NOTIFICATION:
+
+            printf("[HAPTIC] • ━ •\n");
+
+            break;
+    }
 }
