@@ -8,13 +8,11 @@
 #include "haptic.h"
 #include "session.h"
 #include "fingerprint.h"
-#include "network.h"
 #include "config.h"
 
 void authenticateUser(void)
 {
     char fingerprint[64];
-    char response[512];
 
     voiceSpeak(VOICE_PLACE_FINGER);
 
@@ -38,51 +36,57 @@ void authenticateUser(void)
 
         printf("Place Finger : ");
 
-        fgets(fingerprint, sizeof(fingerprint), stdin);
+        if(fgets(fingerprint, sizeof(fingerprint), stdin) == NULL)
+        {
+            printf("\nInput error.\n");
+            return;
+        }
 
         fingerprint[strcspn(fingerprint, "\n")] = '\0';
 
         if(fingerprintVerify(fingerprint))
         {
-            /* Generate Session */
+            /*
+             * Session creation is handled entirely by sessionStart().
+             *
+             * sessionStart():
+             *  1. Generates a unique session token
+             *  2. Creates the local session
+             *  3. Sends SESSION_STARTED to Paylio Cloud
+             */
             sessionStart();
 
-            printf("\nCreating Secure Session...\n");
+            /*
+             * Do NOT call networkStartSession() here.
+             * sessionStart() already contacts Paylio Cloud.
+             */
 
-            /* Notify Cloud */
-
-            networkConnect();
-
-            if(networkStartSession(
-
-                sessionGetToken(),
-
-                getConfig()->upi,
-
-                getConfig()->deviceToken,
-
-                response
-
-            ))
+            if(sessionIsActive())
             {
-                printf("Cloud Session Created.\n");
-            }
-            else
-            {
-                printf("Unable to create cloud session.\n");
+                printf("\nSecure Session Active.\n");
+
+                printf("\nAuthentication Successful\n");
+
+                printf("Session : %s\n", sessionGetToken());
+
+                voiceSpeak(VOICE_AUTH_SUCCESS);
+
+                hapticPlay(HAPTIC_AUTH_SUCCESS);
+
+                changeState(STATE_HOME);
+
+                return;
             }
 
-            networkDisconnect();
+            /*
+             * If the cloud/local session could not be established,
+             * do not enter Home.
+             */
+            printf("\nUnable to create secure session.\n");
 
-            printf("\nAuthentication Successful\n");
+            voiceSpeak(VOICE_AUTH_FAILED);
 
-            printf("Session : %s\n", sessionGetToken());
-
-            voiceSpeak(VOICE_AUTH_SUCCESS);
-
-            hapticPlay(HAPTIC_AUTH_SUCCESS);
-
-            changeState(STATE_HOME);
+            hapticPlay(HAPTIC_ERROR);
 
             return;
         }

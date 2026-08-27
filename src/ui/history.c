@@ -3,6 +3,13 @@
 #include "history.h"
 #include "transaction.h"
 #include "state.h"
+#include "voice.h"
+#include "input.h"
+
+
+/*--------------------------------------------------*/
+/* Transaction History Menu                         */
+/*--------------------------------------------------*/
 
 void historyMenu(void)
 {
@@ -10,10 +17,17 @@ void historyMenu(void)
     printf("   TRANSACTION HISTORY\n");
     printf("===========================\n");
 
-    showTransactions();
+    voiceSpeak(VOICE_HISTORY);
 
-    printf("\nPress ENTER to return...");
-    getchar();
+    /*
+     * showTransactions() now controls the history
+     * navigation.
+     *
+     * 1 = next transaction
+     * 0 = return to Home
+     */
+    showTransactions();
 
     changeState(STATE_HOME);
 }
+

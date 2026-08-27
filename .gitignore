@@ -20,3 +20,10 @@ tmp/
 # Configuration
 config.cfg
 transactions.txt
+# Voice models and generated audio
+*.onnx
+*.onnx.json
+*.wav
+
+# Python virtual environment
+.venv/

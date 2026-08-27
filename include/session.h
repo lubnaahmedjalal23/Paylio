@@ -13,9 +13,6 @@ const char *sessionGetToken(void);
 
 int sessionIsActive(void);
 
-/* Updates last activity time */
-void sessionRefresh(void);
-
 /* Returns 1 if session expired */
 int sessionExpired(void);
 

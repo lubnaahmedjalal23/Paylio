@@ -16,13 +16,13 @@ int main(void)
     srand((unsigned)time(NULL));
     loggerInit();
     
-   /* #if DEVELOPMENT_MODE 
-   every single time the program starts, it deletes config.cfg before calling:
+    #if DEVELOPMENT_MODE 
+  // every single time the program starts, it deletes config.cfg before calling:
 
     remove("config.cfg");
     remove("transactions.txt");
 
-    #endif */
+    #endif 
 
     logMessage("Paylio Boot Started");
 
